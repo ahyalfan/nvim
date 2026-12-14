@@ -27,6 +27,17 @@ return {
       end,
       desc = "Find Plugin File",
     },
+
+    --  add a keymap selection environment fro rest nvim
+    {
+      "<leader>re",
+      function()
+        -- Load extension secara on-demand agar aman dan tidak memberatkan startup
+        require("telescope").load_extension("rest")
+        require("telescope").extensions.rest.select_env()
+      end,
+      desc = "REST: Select Environment (.env)",
+    },
   },
 }
 -- return {
