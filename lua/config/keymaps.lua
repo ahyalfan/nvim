@@ -38,3 +38,13 @@ map("n", "<leader>j", ":%!jq .<CR>", { desc = "json formatter", noremap = true, 
 
 map("n", "<C-p>", ":FloatermToggle<CR>", { desc = "floating terminal", silent = true })
 map("n", "<C-t>", ":Typr<CR>", { desc = "typing race", silent = true })
+
+--  multi cursor nvim version 13++
+map("n", "<leader>mx", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  if mc_ns then
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  end
+end, {
+  desc = "Clear Multicursors",
+})
